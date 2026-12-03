@@ -12,7 +12,7 @@ PulseOps provides a centralized monitoring dashboard with real-time Linux server
 ## 📸 Project Screenshots
 
 ### PulseOps Dashboard
-![PulseOps Dashboard](screenshots/pulseops-dashboard.png)
+![PulseOps Dashboard](./screenshots/pulseops-dashboard.png)
 
 ### Dashboard Features
 
