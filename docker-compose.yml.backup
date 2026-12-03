@@ -1,0 +1,59 @@
+
+services:
+
+  backend:
+
+    build:
+      context: ./backend
+
+    image: docker-linux-monitor-api:1.0
+
+    container_name: monitor-api
+
+    restart: unless-stopped
+
+    environment:
+      HOST_ROOT: /host
+      HOST_PROC: /host/proc
+
+    volumes:
+      - /:/host:ro
+      - /proc:/host/proc:ro
+
+    networks:
+      - monitor-net
+
+    read_only: true
+
+    tmpfs:
+      - /tmp
+
+    security_opt:
+      - no-new-privileges:true
+
+  frontend:
+
+    build:
+      context: ./frontend
+
+    image: docker-linux-monitor-web:1.0
+
+    container_name: monitor-web
+
+    restart: unless-stopped
+
+    ports:
+      - "8080:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - monitor-net
+
+networks:
+
+  monitor-net:
+
+    driver: bridge
