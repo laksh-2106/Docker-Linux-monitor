@@ -8,6 +8,12 @@ PulseOps combines React.js, Python Flask, Docker, Prometheus, Grafana, Node Expo
 
 PulseOps provides a centralized monitoring dashboard with real-time Linux server metrics, resource utilization, system uptime, and infrastructure health information.
 
+
+## 📸 Project Screenshots
+
+### PulseOps Dashboard
+![PulseOps Dashboard](screenshots)
+
 ### Dashboard Features
 
 - Live CPU utilization monitoring
